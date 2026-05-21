@@ -96,12 +96,12 @@ def main():
             
     # 4. Emit desktop notifications if requested
     if feedback_type == "notify" or feedback_type == "both":
-        show_notification(text)
-    elif not typed and fallback_to_clipboard:
-        # Prompt user to install wtype if keyboard emulation failed
-        if shutil.which("notify-send"):
-            msg = f"Copied to clipboard: \"{text[:45]}...\"\n💡 Run 'sudo dnf install wtype' to enable automatic typing!"
-            subprocess.run(["notify-send", "🎙️ Dictation Copied", msg, "-t", "6000"], check=False)
+        if typed:
+            show_notification(text)
+        elif fallback_to_clipboard:
+            if shutil.which("notify-send"):
+                msg = f"Copied to clipboard: \"{text[:45]}...\"\n💡 GNOME Mutter does not support the virtual keyboard protocol."
+                subprocess.run(["notify-send", "🎙️ Dictation Copied", msg, "-t", "6000"], check=False)
             
     # Log transcription output to stdout
     print(f"Transcribed Text: {text}")
