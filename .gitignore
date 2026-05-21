@@ -1,0 +1,20 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Audio files (transient recordings)
+*.wav
+
+# Process management
+*.pid
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE files
+.vscode/
+.idea/

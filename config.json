@@ -1,0 +1,20 @@
+{
+  "model_size": "small",
+  "compute_type": "int8",
+  "device": "cpu",
+  "audio": {
+    "device_name": "default",
+    "sample_rate": 16000,
+    "channels": 1,
+    "format": "S16_LE"
+  },
+  "feedback": {
+    "type": "sound",
+    "start_sound": "/usr/share/sounds/gnome/default/alerts/click.ogg",
+    "stop_sound": "/usr/share/sounds/gnome/default/alerts/string.ogg"
+  },
+  "typing": {
+    "backend": "auto",
+    "fallback_to_clipboard": true
+  }
+}
