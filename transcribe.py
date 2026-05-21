@@ -8,10 +8,13 @@ import time
 def get_wtype_path():
     return shutil.which("wtype")
 
-def show_notification(text, duration=4000):
+def show_notification(text, transient=True):
     if shutil.which("notify-send"):
         preview = text[:60] + "..." if len(text) > 60 else text
-        subprocess.run(["notify-send", "🎙️ Dictation Complete", preview, "-t", str(duration)], check=False)
+        cmd = ["notify-send", "-a", "Dictation", "🎙️ Dictation", preview]
+        if transient:
+            cmd += ["-h", "int:transient:1"]
+        subprocess.run(cmd, check=False)
 
 def main():
     if len(sys.argv) < 2:
@@ -42,6 +45,7 @@ def main():
     
     feedback = config.get("feedback", {})
     feedback_type = feedback.get("type", "sound")
+    feedback_transient = feedback.get("transient", True)
     
     typing = config.get("typing", {})
     typing_backend = typing.get("backend", "auto")
@@ -97,11 +101,15 @@ def main():
     # 4. Emit desktop notifications if requested
     if feedback_type == "notify" or feedback_type == "both":
         if typed:
-            show_notification(text)
+            show_notification(text, transient=feedback_transient)
         elif fallback_to_clipboard:
             if shutil.which("notify-send"):
-                msg = f"Copied to clipboard: \"{text[:45]}...\"\n💡 GNOME Mutter does not support the virtual keyboard protocol."
-                subprocess.run(["notify-send", "🎙️ Dictation Copied", msg, "-t", "6000"], check=False)
+                preview = text[:60] + "..." if len(text) > 60 else text
+                msg = f"Copied: \"{preview}\""
+                cmd = ["notify-send", "-a", "Dictation", "📋 Clipboard", msg]
+                if feedback_transient:
+                    cmd += ["-h", "int:transient:1"]
+                subprocess.run(cmd, check=False)
             
     # Log transcription output to stdout
     print(f"Transcribed Text: {text}")
