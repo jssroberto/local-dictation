@@ -68,7 +68,30 @@ To trigger dictation system-wide using a hotkey in **GNOME Fedora 43**:
 ## 🎙️ How to Use It
 
 1. Position your cursor in any text editor, terminal, or text input box.
-2. Press your shortcut (e.g., `Super+D`). You will hear a single system sound chime (`click.ogg`).
+2. Press your shortcut (e.g., `Super+D`). You will hear a premium melodic opening chime (`confirmation-002.mp3`).
 3. Speak your instructions or text naturally.
-4. Press the shortcut (e.g., `Super+D`) again. You will hear a finish chime (`string.ogg`).
+4. Press the shortcut (e.g., `Super+D`) again. You will hear a light closing chime (`question-002.mp3`).
 5. The audio is transcribed locally and **immediately typed** directly at your cursor!
+
+## 🔊 Troubleshooting: Silent Chimes on Bluetooth / HDMI
+
+If you use a wireless Bluetooth headset or HDMI audio, alert chimes might be silent in normal use due to WirePlumber's aggressive default 5-second power-saving suspension timeout.
+
+### Step 1: Apply the configuration override
+```bash
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
+cat << 'EOF' > ~/.config/wireplumber/wireplumber.conf.d/51-disable-suspension.conf
+wireplumber.profiles = {
+  main = {
+    hooks.node.suspend = disabled
+  }
+}
+EOF
+```
+
+### Step 2: Restart WirePlumber
+```bash
+systemctl --user restart wireplumber.service
+```
+
+
