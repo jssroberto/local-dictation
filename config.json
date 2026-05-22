@@ -11,8 +11,8 @@
   "feedback": {
     "type": "both",
     "transient": true,
-    "start_sound": "/usr/share/sounds/freedesktop/stereo/device-added.oga",
-    "stop_sound": "/usr/share/sounds/freedesktop/stereo/device-removed.oga"
+    "start_sound": "assets/confirmation-002.mp3",
+    "stop_sound": "assets/question-002.mp3"
   },
   "typing": {
     "backend": "auto",

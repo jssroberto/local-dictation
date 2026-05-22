@@ -35,6 +35,14 @@ FEEDBACK_TYPE=$(get_config "feedback.type")
 START_SOUND=$(get_config "feedback.start_sound")
 STOP_SOUND=$(get_config "feedback.stop_sound")
 
+# Resolve relative sound paths to script installation directory
+if [ -n "$START_SOUND" ] && [[ "$START_SOUND" != /* ]]; then
+    START_SOUND="$DIR/$START_SOUND"
+fi
+if [ -n "$STOP_SOUND" ] && [[ "$STOP_SOUND" != /* ]]; then
+    STOP_SOUND="$DIR/$STOP_SOUND"
+fi
+
 SAMPLE_RATE=$(get_config "audio.sample_rate")
 CHANNELS=$(get_config "audio.channels")
 FORMAT=$(get_config "audio.format")
