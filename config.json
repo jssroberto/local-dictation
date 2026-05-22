@@ -11,8 +11,8 @@
   "feedback": {
     "type": "both",
     "transient": true,
-    "start_sound": "/usr/share/sounds/gnome/default/alerts/click.ogg",
-    "stop_sound": "/usr/share/sounds/gnome/default/alerts/string.ogg"
+    "start_sound": "/usr/share/sounds/freedesktop/stereo/device-added.oga",
+    "stop_sound": "/usr/share/sounds/freedesktop/stereo/device-removed.oga"
   },
   "typing": {
     "backend": "auto",
