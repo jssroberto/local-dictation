@@ -66,11 +66,14 @@ if [ ! -f "$PID_FILE" ]; then
         fi
     fi
     
-    # 2. Launch arecord in background capturing native Whisper PCM audio
-    arecord -D "$DEVICE_NAME" -f "$FORMAT" -c "$CHANNELS" -r "$SAMPLE_RATE" "$AUDIO_FILE" &> /dev/null &
+    # 2. Clean up any previous temp/split WAV files to free up RAM/disk space
+    rm -f /tmp/dictation*.wav
+
+    # 3. Launch arecord in background capturing native Whisper PCM audio with a safety limit of 10 minutes (600 seconds)
+    arecord -d 600 -D "$DEVICE_NAME" -f "$FORMAT" -c "$CHANNELS" -r "$SAMPLE_RATE" "$AUDIO_FILE" &> /dev/null &
     ARECORD_PID=$!
     
-    # 3. Store the background recorder PID
+    # 4. Store the background recorder PID
     echo "$ARECORD_PID" > "$PID_FILE"
     
 else
