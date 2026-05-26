@@ -11,7 +11,7 @@ def get_wtype_path():
 def show_notification(text, transient=True):
     if shutil.which("notify-send"):
         preview = text[:60] + "..." if len(text) > 60 else text
-        cmd = ["notify-send", "-a", "Dictation", "🎙️ Dictation", preview]
+        cmd = ["notify-send", "-a", "Dictation", "Dictation", preview]
         if transient:
             cmd += ["-h", "int:transient:1"]
         subprocess.run(cmd, check=False)
@@ -69,7 +69,7 @@ def main():
             sys.exit(0)
             
     except Exception as e:
-        print(f"❌ Error during Whisper ASR: {e}", file=sys.stderr)
+        print(f"Error during Whisper ASR: {e}", file=sys.stderr)
         sys.exit(1)
         
     # 2. Copy output to clipboard using Wayland native 'wl-copy'
@@ -106,7 +106,7 @@ def main():
             if shutil.which("notify-send"):
                 preview = text[:60] + "..." if len(text) > 60 else text
                 msg = f"Copied: \"{preview}\""
-                cmd = ["notify-send", "-a", "Dictation", "📋 Clipboard", msg]
+                cmd = ["notify-send", "-a", "Dictation", "Clipboard", msg]
                 if feedback_transient:
                     cmd += ["-h", "int:transient:1"]
                 subprocess.run(cmd, check=False)

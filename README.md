@@ -1,4 +1,4 @@
-# 🎙️ local-dictation: Local System-Wide Wayland Voice Dictation
+# local-dictation: Local System-Wide Wayland Voice Dictation
 
 A highly optimized, offline-first, system-wide speech-to-text dictation helper. Built specifically for **Linux Wayland** environments and fully optimized to leverage the native **AVX-512 matrix execution pipelines** of **AMD Zen 5 CPU architectures** (such as the Ryzen 9 9900X).
 
@@ -6,17 +6,17 @@ By pressing a single desktop keyboard shortcut, you can toggle recording, speak 
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 1. **Wayland & System-Wide Integration**: Uses `wtype` (Wayland's native virtual keyboard) to type text directly at your cursor in any active window, with an auto-adaptive fallback to `wl-copy` for the clipboard.
 2. **Offline & High Performance**: Powered by `faster-whisper` (utilizing CTranslate2 & Intel oneDNN AVX-512 optimizations). No network latency, no data sent to the cloud, complete privacy.
-3. **中央 Centralized Configuration (`config.json`)**: Highly modular. Easily adjust ASR models, audio parameters, paste preferences, or sound alert chimes without refactoring any code.
+3. **Centralized Configuration (`config.json`)**: Highly modular. Easily adjust ASR models, audio parameters, paste preferences, or sound alert chimes without refactoring any code.
 4. **Eyes-Free System Feedback**: Play subtle, native system alert chimes using PipeWire (`pw-play`) on start and stop, meaning you can dictate without looking at notifications.
 5. **Modern 2026 Python Tooling**: Managed entirely via **`uv`**, the ultra-fast Rust-based package manager. No manual virtualenv activations required.
 
 ---
 
-## 📂 File Architecture
+## File Architecture
 
 *   [`config.json`](file:///home/jssroberto/Documents/Projects/local-dictation/config.json): Decentralized parameters for ASR, audio devices, chimes, and virtual pasting.
 *   [`toggle_dictation.sh`](file:///home/jssroberto/Documents/Projects/local-dictation/toggle_dictation.sh): Bash toggle manager (gracefully interrupts ALSA recording and manages chimes/PIDs).
@@ -26,7 +26,7 @@ By pressing a single desktop keyboard shortcut, you can toggle recording, speak 
 
 ---
 
-## 🛠️ Step 1: Install Paste Capability (Highly Recommended)
+## Step 1: Install Paste Capability (Highly Recommended)
 
 Wayland's strict security model prevents arbitrary background scripts from injecting text into other windows. To enable direct pasting into your text editor, you should install the `wtype` virtual keyboard tool:
 
@@ -38,7 +38,7 @@ sudo dnf install -y wtype
 
 ---
 
-## ⚙️ Step 2: Customizing Your Configuration
+## Step 2: Customizing Your Configuration
 
 Edit the [`config.json`](file:///home/jssroberto/Documents/Projects/local-dictation/config.json) file to customize the behavior:
 
@@ -50,7 +50,7 @@ Edit the [`config.json`](file:///home/jssroberto/Documents/Projects/local-dictat
 
 ---
 
-## ⌨️ Step 3: Mapping the Global Keyboard Shortcut
+## Step 3: Mapping the Global Keyboard Shortcut
 
 To trigger dictation system-wide using a hotkey in **GNOME Fedora 43**:
 
@@ -65,7 +65,7 @@ To trigger dictation system-wide using a hotkey in **GNOME Fedora 43**:
 
 ---
 
-## 🎙️ How to Use It
+## How to Use It
 
 1. Position your cursor in any text editor, terminal, or text input box.
 2. Press your shortcut (e.g., `Super+D`). You will hear a premium melodic opening chime (`confirmation-002.mp3`).
@@ -73,7 +73,7 @@ To trigger dictation system-wide using a hotkey in **GNOME Fedora 43**:
 4. Press the shortcut (e.g., `Super+D`) again. You will hear a light closing chime (`question-002.mp3`).
 5. The audio is transcribed locally and **immediately typed** directly at your cursor!
 
-## 🔊 Troubleshooting: Silent Chimes on Bluetooth / HDMI
+## Troubleshooting: Silent Chimes on Bluetooth / HDMI
 
 If you use a wireless Bluetooth headset or HDMI audio, alert chimes might be silent in normal use due to WirePlumber's aggressive default 5-second power-saving suspension timeout.
 
@@ -93,5 +93,3 @@ EOF
 ```bash
 systemctl --user restart wireplumber.service
 ```
-
-

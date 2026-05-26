@@ -34,9 +34,9 @@ def main():
         subprocess.run(["gsettings", "set", path_str, "command", "/home/jssroberto/Documents/Projects/local-dictation/toggle_dictation.sh"], check=True)
         subprocess.run(["gsettings", "set", path_str, "binding", "<Super>d"], check=True)
         
-        print("✅ GNOME custom shortcut configured successfully: <Super>d (Super + D)")
+        print("GNOME custom shortcut configured successfully: <Super>d (Super + D)")
     except Exception as e:
-        print(f"❌ Failed to set GNOME keyboard shortcut: {e}", file=sys.stderr)
+        print(f"Failed to set GNOME keyboard shortcut: {e}", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":

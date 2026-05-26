@@ -18,16 +18,16 @@ def main():
     device = config.get("device", "cpu")
     compute_type = config.get("compute_type", "int8")
     
-    print(f"🎙️ Pre-caching Whisper model '{model_size}' (Device: {device}, Precision: {compute_type})...")
+    print(f"Pre-caching Whisper model '{model_size}' (Device: {device}, Precision: {compute_type})...")
     print("This will download the model weights to ~/.cache/huggingface/ and may take a moment on first run.")
     
     try:
         from faster_whisper import WhisperModel
         # Instantiating WhisperModel downloads and caches the model weights automatically if not present
         _ = WhisperModel(model_size, device=device, compute_type=compute_type)
-        print("✅ Success: Model weights successfully cached locally!")
+        print("Success: Model weights successfully cached locally!")
     except Exception as e:
-        print(f"❌ Error during model pre-caching: {e}", file=sys.stderr)
+        print(f"Error during model pre-caching: {e}", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":
